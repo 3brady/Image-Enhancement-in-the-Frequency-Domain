@@ -10,6 +10,8 @@ What to implement (OpenCV is fine):
 Every function takes a grayscale uint8 image and returns grayscale uint8 of the same size.
 Does not depend on other files. Used by: methods.py, compare.py.
 """
+from ..core import frequency 
+
 
 def histogram_equalization(gray):
     ...

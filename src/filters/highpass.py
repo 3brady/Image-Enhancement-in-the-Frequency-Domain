@@ -8,7 +8,7 @@ What to implement:
 Done when: highpass(img, 30) shows mostly edges and fine details.
 Depends on: frequency.py (owner 3). Used by: methods.py, compare.py.
 """
-import frequency
+from ..core import frequency 
 
 
 def ideal_highpass_mask(shape, cutoff):

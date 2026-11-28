@@ -9,7 +9,7 @@ Done when: the result shows medium details, without the smooth areas and without
 Depends on: frequency.py (owner 3). Used by: methods.py, compare.py.
 """
 
-import frequency
+from ..core import frequency 
 
 def ideal_bandpass_mask(shape, r_low, r_high):
     ...

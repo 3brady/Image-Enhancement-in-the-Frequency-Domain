@@ -8,7 +8,7 @@ What to implement:
 Done when: lowpass(img, 30) is visibly blurred, and a smaller cutoff blurs more.
 Depends on: frequency.py (owner 3). Used by: methods.py, compare.py.
 """
-import frequency
+from ..core import frequency 
 
 
 def ideal_lowpass_mask(shape, cutoff):
