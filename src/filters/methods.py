@@ -1,8 +1,4 @@
-import lowpass
-import highpass
-import bandpass
-import homomorphic
-import spatial
+from . import bandpass, highpass, homomorphic, lowpass, spatial
 
 # should re check on it after all of them push their code
 

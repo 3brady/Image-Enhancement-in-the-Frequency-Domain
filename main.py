@@ -1,5 +1,5 @@
-from methods import METHODS
-from gui import run_app
+from src.filters.methods import METHODS
+from src.gui.gui import run_app
 
 
 def main():

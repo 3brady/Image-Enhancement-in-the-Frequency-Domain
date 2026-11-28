@@ -13,7 +13,7 @@ Signature: homomorphic(gray, cutoff=30, gamma_low=0.5, gamma_high=2.0)
 Done when: an unevenly lit image looks more balanced and details are clearer.
 Depends on: frequency.py (owner 3). Used by: methods.py, compare.py.
 """
-import frequency
+from ..core import frequency 
 
 
 def homomorphic(gray, cutoff=30, gamma_low=0.5, gamma_high=2.0):
