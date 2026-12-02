@@ -1,27 +1,27 @@
-"""
-Owner: 3 (DFT engine). Everyone else depends on this file, so finish it FIRST.
+import cv2
+import numpy as np
 
-What to implement:
-- to_frequency(gray): float32 -> cv2.dft(flags=cv2.DFT_COMPLEX_OUTPUT) -> np.fft.fftshift, so low frequencies are in the center. Return the shifted complex array (H, W, 2).
-- to_spatial(F_shifted): ifftshift -> cv2.idft(flags=cv2.DFT_SCALE | cv2.DFT_REAL_OUTPUT) -> clip to 0..255 -> uint8.
-- distance_grid(shape): array (H, W) with each pixel's distance D(u,v) from the center. All Ideal masks use it.
-- apply_mask(gray, mask): to_frequency, multiply by mask (mask shape (H, W), apply to both channels), to_spatial.
-
-Done when: apply_mask(img, np.ones(img.shape)) returns the same image as the input.
-Used by: lowpass.py, highpass.py, bandpass.py, homomorphic.py.
-"""
 
 def to_frequency(gray):
-    ...
+    freq = cv2.dft(np.float32(gray), flags=cv2.DFT_COMPLEX_OUTPUT)
+    return np.fft.fftshift(freq, axes=(0, 1))
 
 
 def to_spatial(F_shifted):
-    ...
+    freq = np.fft.ifftshift(F_shifted, axes=(0, 1))
+    result = cv2.idft(freq, flags=cv2.DFT_SCALE | cv2.DFT_REAL_OUTPUT)
+    return np.clip(result, 0, 255).astype(np.uint8)
 
 
 def distance_grid(shape):
-    ...
+    h, w = shape[:2]
+    u = np.arange(h) - h // 2
+    v = np.arange(w) - w // 2
+    V, U = np.meshgrid(v, u)
+    return np.sqrt(U ** 2 + V ** 2).astype(np.float32)
 
 
 def apply_mask(gray, mask):
-    ...
+    F = to_frequency(gray)
+    F = F * np.float32(mask)[:, :, np.newaxis]
+    return to_spatial(F)
