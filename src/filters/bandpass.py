@@ -14,6 +14,9 @@ from ..core import frequency
 
 
 def ideal_bandpass_mask(shape, r_low, r_high):
+    if r_low < 0 or r_high < r_low:
+        raise ValueError("Invalid frequency range")
+
     D = frequency.distance_grid(shape)
 
     mask = (D >= r_low) & (D <= r_high)

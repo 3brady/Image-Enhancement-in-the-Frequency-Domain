@@ -19,8 +19,17 @@ def test_output():
     assert result.dtype == np.uint8
     assert np.all(result == 0)
 
+def test_invalid_range():
+    try:
+        ideal_bandpass_mask((100, 100), 60, 20)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Invalid range accepted")
+
 
 test_mask()
 test_output()
+test_invalid_range()
 
 print("All tests passed!")
