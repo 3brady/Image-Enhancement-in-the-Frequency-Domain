@@ -9,11 +9,19 @@ Done when: the result shows medium details, without the smooth areas and without
 Depends on: frequency.py (owner 3). Used by: methods.py, compare.py.
 """
 
-from ..core import frequency 
+import numpy as np
+from ..core import frequency
+
 
 def ideal_bandpass_mask(shape, r_low, r_high):
-    ...
+    D = frequency.distance_grid(shape)
+
+    mask = (D >= r_low) & (D <= r_high)
+
+    return mask.astype(np.float32)
 
 
 def bandpass(gray, r_low=20, r_high=60):
-    ...
+    mask = ideal_bandpass_mask(gray.shape, r_low, r_high)
+
+    return frequency.apply_mask(gray, mask)
