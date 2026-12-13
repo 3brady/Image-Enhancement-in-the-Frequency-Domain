@@ -1,5 +1,10 @@
 # Image Enhancement in the Frequency Domain
 
+> **Documents in this folder**
+> - `README.md` — the report, with the theory, the implementation and the discussion.
+> - `report.pdf` — the same report as a submitted PDF.
+> - `slides.pdf` — the presentation used for the practical exam.
+
 > Digital Image Processing (DIP) — Final Project Report
 
 ## 1. Introduction
