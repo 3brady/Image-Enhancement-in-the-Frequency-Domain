@@ -10,7 +10,7 @@ def to_frequency(gray):
 def to_spatial(F_shifted):
     freq = np.fft.ifftshift(F_shifted, axes=(0, 1))
     result = cv2.idft(freq, flags=cv2.DFT_SCALE | cv2.DFT_REAL_OUTPUT)
-    return np.clip(result, 0, 255).astype(np.uint8)
+    return np.clip(np.rint(result), 0, 255).astype(np.uint8)
 
 
 def distance_grid(shape):
